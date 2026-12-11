@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Studio — Cyber Cafe, CSC &amp; Photo Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-indigo-600 selection:text-white">
+  <!-- Ambient Airbrush Glows -->
+  <div class="airbrush-orb w-96 h-96 bg-pink-300 -top-20 -left-20"></div>
+  <div class="airbrush-orb w-[32rem] h-[32rem] bg-sky-300 top-1/3 -right-24"></div>
+  <div class="airbrush-orb w-96 h-96 bg-amber-200 bottom-0 left-1/3"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-slate-950 text-white text-[11px] sm:text-xs px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span id="shop-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="shop-status-text" class="font-semibold">Open Now • 9:00 AM – 9:00 PM (Mon–Sun)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+           class="text-emerald-300 hover:text-emerald-200 font-bold underline underline-offset-2">
+          📍 Shop Location
+        </a>
+        <button type="button" id="open-qr-btn" class="text-amber-300 hover:text-amber-200 font-bold underline underline-offset-2">
+          UPI / QR Pay
+        </button>
+        <a href="tel:+919580367662" class="text-sky-300 font-semibold">+91 95803 67662</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navbar -->
+  <header class="sticky top-0 z-40 px-4 sm:px-8 py-3">
+    <nav class="max-w-7xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 shrink-0">
+        <img src="assets/images/krishna-studio-logo.png" alt="Krishna Studio Logo" class="w-10 h-10 rounded-xl object-cover bg-white p-0.5 shadow-sm" />
+        <div>
+          <span data-i18n="brand" class="font-black text-base sm:text-lg tracking-tight text-slate-900 block leading-none">Krishna Studio</span>
+          <span data-i18n="tagline" class="text-[11px] font-semibold text-indigo-600">Cyber Cafe • CSC • Photo Studio</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#services" data-i18n="navServices" class="hover:text-indigo-600 transition">Services &amp; Docs</a>
+        <a href="#vacancy-board" data-i18n="navVacancy" class="hover:text-indigo-600 transition">Sarkari Forms</a>
+        <a href="#tools-hub" data-i18n="navTools" class="hover:text-indigo-600 transition">Calculator &amp; KB Tool</a>
+        <a href="#photo-studio" data-i18n="navPhoto" class="hover:text-indigo-600 transition">Passport Tool</a>
+        <a href="#location" data-i18n="navLocation" class="hover:text-indigo-600 transition">Location</a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="lang-toggle"
+                class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 transition">
+          हिंदी / EN
+        </button>
+        <a href="https://wa.me/919580367662?text=Hello%20Krishna%20Studio!%20I%20need%20help%20with%20a%20Cyber%20Cafe%20%2F%20CSC%20service." target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition">
+          WhatsApp Order
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-12 space-y-16">
+    <section class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6 hero-anim">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-indigo-100 text-indigo-700 shadow-sm">
+          <img src="assets/images/studio-mascot.png" alt="Krishu Mascot" class="w-5 h-5 rounded-full object-cover" />
+          <span data-i18n="heroBadge">Authorized CSC &amp; Digital Seva Hub</span>
+        </span>
+        <h1 data-i18n="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-slate-900">
+          Fast <span class="bg-gradient-to-r from-indigo-600 via-pink-500 to-amber-500 bg-clip-text text-transparent">Cyber Cafe, CSC</span> &amp; Photo Studio.
+        </h1>
+        <p data-i18n="heroDesc" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+          Aadhaar &amp; PAN services, government online forms, Income/Caste/Domicile certificates, laser color printing, and 5-minute passport photos — all verified and ready fast.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="https://wa.me/919580367662?text=Hello%20Krishna%20Studio!%20I%20want%20to%20book%20a%20service." target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-2xl bg-slate-950 text-white font-bold text-sm sm:text-base shadow-xl hover:bg-indigo-700 transition">
+            <span data-i18n="ctaWa">Order on WhatsApp (+91 95803 67662)</span>
+          </a>
+          <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-3.5 rounded-2xl glass text-slate-900 font-bold text-sm sm:text-base hover:bg-white transition inline-flex items-center gap-2">
+            <span>📍</span>
+            <span data-i18n="ctaMap">Open Shop in Maps</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-3 max-w-lg">
+          <div class="glass rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black text-indigo-600">5,000+</div>
+            <div data-i18n="stat1" class="text-[11px] font-semibold text-slate-500">Forms Filed</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black text-pink-500">5 Min</div>
+            <div data-i18n="stat2" class="text-[11px] font-semibold text-slate-500">Passport Photos</div>
+          </div>
+          <div class="glass rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black text-emerald-600">100%</div>
+            <div data-i18n="stat3" class="text-[11px] font-semibold text-slate-500">CSC Verified</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Tilt Hero Showcase Card -->
+      <div class="lg:col-span-6 relative">
+        <div class="tilt-card glass rounded-[2rem] p-3.5 sm:p-4 relative" id="hero-tilt">
+          <img src="assets/images/hero-cyber-cafe.jpg" alt="Krishna Studio Cyber Cafe and CSC" class="w-full h-72 sm:h-[400px] object-cover rounded-[1.5rem]" />
+          <div class="mt-3 px-2 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-slate-900 text-sm sm:text-base">Krishna Studio Main Center</p>
+              <p class="text-xs text-slate-500">High-Speed Fiber • Biometric CSC • 1200 DPI Print</p>
+            </div>
+            <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+               class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition">
+              Get Directions &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kinetic Marquee Banner -->
+  <div class="bg-slate-950 text-white py-3 overflow-hidden border-y border-slate-800">
+    <div class="marquee-track text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-300 whitespace-nowrap">
+      <span class="px-5">AADHAAR &amp; PAN &bull; INCOME / CASTE / DOMICILE &bull; SSC &amp; UP POLICE FORMS &bull; PVC SMART CARD &bull; PASSPORT PHOTO 5 MIN &bull; +91 95803 67662 &bull;</span>
+      <span class="px-5">AADHAAR &amp; PAN &bull; INCOME / CASTE / DOMICILE &bull; SSC &amp; UP POLICE FORMS &bull; PVC SMART CARD &bull; PASSPORT PHOTO 5 MIN &bull; +91 95803 67662 &bull;</span>
+    </div>
+  </div>
+
+  <!-- Latest Sarkari Vacancy & Admit Card Ticker Board -->
+  <section id="vacancy-board" class="max-w-7xl mx-auto px-4 sm:px-8 pt-14 pb-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-rose-600">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span data-i18n="vacTag">Live Student Alert Board</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1" data-i18n="vacTitle">Latest Sarkari Forms, Scholarships &amp; Admit Cards</h2>
+      </div>
+      <span class="text-xs font-semibold text-slate-500" data-i18n="vacSub">Send documents on WhatsApp — zero-error form filling from home!</span>
+    </div>
+
+    <div id="vacancy-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Services + Document Checklist Section -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-8 py-12 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-600" data-i18n="svcTag">Interactive Rate Card</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1" data-i18n="svcTitle">All Cyber Cafe &amp; CSC Services</h2>
+        <p class="text-sm text-slate-600 mt-1" data-i18n="svcSub">Click any service to view required documents checklist &amp; send instant WhatsApp order.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="svc-filters">
+        <button type="button" data-cat="all" class="svc-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-950 text-white transition">All</button>
+        <button type="button" data-cat="csc" class="svc-tab px-4 py-2 rounded-xl text-xs font-bold glass text-slate-700 hover:bg-white transition">CSC &amp; Govt</button>
+        <button type="button" data-cat="forms" class="svc-tab px-4 py-2 rounded-xl text-xs font-bold glass text-slate-700 hover:bg-white transition">Exam Forms</button>
+        <button type="button" data-cat="print" class="svc-tab px-4 py-2 rounded-xl text-xs font-bold glass text-slate-700 hover:bg-white transition">Print &amp; PVC</button>
+        <button type="button" data-cat="studio" class="svc-tab px-4 py-2 rounded-xl text-xs font-bold glass text-slate-700 hover:bg-white transition">Photo Studio</button>
+      </div>
+    </div>
+
+    <div id="svc-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Real-Time Print & Form Fee Calculator + Free Image KB Compressor -->
+  <section id="tools-hub" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 grid lg:grid-cols-12 gap-8">
+    <!-- Left: Print & Service Bill Calculator -->
+    <div class="lg:col-span-6 glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">Instant Estimator</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="calcTitle">Real-Time Print &amp; Service Calculator</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-i18n="calcSub">Select pages, lamination, or PVC cards to calculate your exact total and order on WhatsApp.</p>
+      </div>
+
+      <div class="space-y-3.5 text-sm">
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-4 py-3 border border-slate-100">
+          <div>
+            <p class="font-bold text-slate-900">B&amp;W Laser Printout</p>
+            <span class="text-xs text-slate-500">₹3 / page</span>
+          </div>
+          <input type="number" id="calc-bw" min="0" value="0" class="calc-input w-20 text-center font-extrabold rounded-xl border border-slate-300 py-1.5 bg-white" />
+        </div>
+
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-4 py-3 border border-slate-100">
+          <div>
+            <p class="font-bold text-slate-900">Color Laser Printout</p>
+            <span class="text-xs text-slate-500">₹10 / page</span>
+          </div>
+          <input type="number" id="calc-color" min="0" value="0" class="calc-input w-20 text-center font-extrabold rounded-xl border border-slate-300 py-1.5 bg-white" />
+        </div>
+
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-4 py-3 border border-slate-100">
+          <div>
+            <p class="font-bold text-slate-900">A4 Thermal Lamination</p>
+            <span class="text-xs text-slate-500">₹20 / sheet</span>
+          </div>
+          <input type="number" id="calc-lam" min="0" value="0" class="calc-input w-20 text-center font-extrabold rounded-xl border border-slate-300 py-1.5 bg-white" />
+        </div>
+
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-4 py-3 border border-slate-100">
+          <div>
+            <p class="font-bold text-slate-900">PVC Smart ID Card</p>
+            <span class="text-xs text-slate-500">₹50 / card</span>
+          </div>
+          <input type="number" id="calc-pvc" min="0" value="1" class="calc-input w-20 text-center font-extrabold rounded-xl border border-slate-300 py-1.5 bg-white" />
+        </div>
+
+        <div class="flex items-center justify-between bg-white/80 rounded-2xl px-4 py-3 border border-slate-100">
+          <div>
+            <p class="font-bold text-slate-900">Spiral Binding</p>
+            <span class="text-xs text-slate-500">₹40 / book</span>
+          </div>
+          <input type="number" id="calc-bind" min="0" value="0" class="calc-input w-20 text-center font-extrabold rounded-xl border border-slate-300 py-1.5 bg-white" />
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs text-slate-500 block">Estimated Total Bill</span>
+          <strong id="calc-total" class="text-3xl font-black text-indigo-600">₹50</strong>
+        </div>
+        <a id="calc-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3.5 rounded-2xl bg-slate-950 hover:bg-indigo-600 text-white font-bold text-sm shadow-lg transition">
+          Send Print Order on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Free Image Size / KB Compressor Tool for Govt Forms -->
+    <div class="lg:col-span-6 glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase">Free Student Utility</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="kbTitle">Photo &amp; Signature KB Compressor</h2>
+        <p class="text-xs sm:text-sm text-slate-600" data-i18n="kbSub">Resize Photo (20–50 KB) or Signature (10–20 KB) for SSC, UP Police, OTR &amp; Scholarship portals.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-target="45" data-w="350" data-h="450" class="kb-preset px-3.5 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold text-left">
+            Passport Photo<br /><span class="text-[11px] font-normal text-slate-300">Target &le; 45 KB (350&times;450)</span>
+          </button>
+          <button type="button" data-target="18" data-w="300" data-h="120" class="kb-preset px-3.5 py-2.5 rounded-xl glass text-slate-800 text-xs font-bold text-left border border-slate-200">
+            Signature Scan<br /><span class="text-[11px] font-normal text-slate-500">Target &le; 18 KB (300&times;120)</span>
+          </button>
+        </div>
+
+        <label class="block border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-white/70 rounded-2xl p-5 text-center cursor-pointer transition">
+          <span class="text-sm font-extrabold text-indigo-700 block">Click to Upload Photo / Signature (JPG, PNG)</span>
+          <span class="text-xs text-slate-500 mt-1 block">100% browser-based — fast &amp; private</span>
+          <input type="file" id="kb-file-input" accept="image/*" class="hidden" />
+        </label>
+
+        <div id="kb-result-box" class="hidden bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span>Original: <strong id="kb-orig-size" class="text-amber-300">-</strong></span>
+            <span>Compressed: <strong id="kb-new-size" class="text-emerald-400">-</strong></span>
+          </div>
+          <div class="flex items-center gap-4">
+            <img id="kb-preview-img" src="" alt="Compressed Preview" class="w-16 h-16 object-contain bg-white rounded-xl p-1" />
+            <div class="flex-1 flex flex-wrap gap-2">
+              <a id="kb-download-btn" download="krishna_studio_resized.jpg" href="#"
+                 class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition">
+                Download JPG
+              </a>
+              <a href="https://wa.me/919580367662?text=Hello%20Krishna%20Studio!%20I%20resized%20my%20photo%20and%20want%20to%20fill%20an%20online%20form." target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+                Fill Form on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-500">Tip: Need help uploading or scanning? Send raw photo directly to +91 95803 67662.</p>
+    </div>
+  </section>
+
+  <!-- Interactive Passport Photo Sheet & Background Previewer -->
+  <section id="photo-studio" class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+    <div class="glass rounded-[2.25rem] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-bold uppercase">Interactive Studio Tool</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900" data-i18n="photoTitle">Passport Photo &amp; Sheet Configurator</h2>
+        <p class="text-sm text-slate-600" data-i18n="photoSub">Preview your passport photo background color and print sheet size before ordering on WhatsApp.</p>
+
+        <!-- Background Color Selector -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Photo Background Color</span>
+          <div class="flex flex-wrap gap-2.5" id="bg-options">
+            <button type="button" data-bg="#ffffff" data-name="Pure White" class="bg-opt px-4 py-2 rounded-xl border-2 border-slate-950 bg-white text-xs font-bold">White (Passport)</button>
+            <button type="button" data-bg="#bae6fd" data-name="Sky Blue" class="bg-opt px-4 py-2 rounded-xl border border-slate-200 bg-sky-200 text-xs font-bold">Sky Blue</button>
+            <button type="button" data-bg="#cbd5e1" data-name="Studio Grey" class="bg-opt px-4 py-2 rounded-xl border border-slate-200 bg-slate-300 text-xs font-bold">Studio Grey</button>
+            <button type="button" data-bg="#1d4ed8" data-name="Royal Blue" class="bg-opt px-4 py-2 rounded-xl border border-slate-200 bg-blue-700 text-white text-xs font-bold">Royal Blue</button>
+          </div>
+        </div>
+
+        <!-- Sheet Quantity Selector -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Print Sheet Pack</span>
+          <div class="flex flex-wrap gap-2.5" id="pack-options">
+            <button type="button" data-count="8" data-price="60" class="pack-opt px-4 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold">8 Photos (₹60)</button>
+            <button type="button" data-count="16" data-price="100" class="pack-opt px-4 py-2 rounded-xl glass text-slate-700 text-xs font-bold">16 Photos (₹100)</button>
+            <button type="button" data-count="32" data-price="160" class="pack-opt px-4 py-2 rounded-xl glass text-slate-700 text-xs font-bold">32 Photos (₹160)</button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Customer Photo</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="px-4 py-2 rounded-xl glass hover:bg-white text-slate-800 text-xs font-bold cursor-pointer border border-slate-200 transition">
+              Upload Another Photo
+              <input id="custom-photo-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button type="button" id="reset-photo-btn" class="px-3 py-2 rounded-xl text-xs font-semibold text-indigo-600 hover:underline">
+              Use Default Photo
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <div>
+            <span class="text-xs text-slate-500 block">Selected Total</span>
+            <strong id="photo-total" class="text-2xl font-black text-indigo-600">₹60</strong>
+          </div>
+          <a id="photo-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">
+            Order Photo Pack on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Photo Sheet Preview -->
+      <div class="lg:col-span-6 bg-slate-900 rounded-3xl p-5 sm:p-6 text-white space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-amber-300" id="sheet-label">Live 8-Photo Sheet Preview (35&times;45mm)</span>
+          <span class="text-slate-400" id="bg-label">BG: Pure White</span>
+        </div>
+        <div id="photo-sheet-grid" class="grid grid-cols-4 gap-2.5 bg-white/10 p-3 rounded-2xl"></div>
+        <div class="flex items-center gap-3 pt-1">
+          <img src="assets/images/csc-service-desk.jpg" alt="Krishna Photo Studio" class="w-16 h-12 rounded-xl object-cover border border-white/20" />
+          <p class="text-xs text-slate-300">Shot under softbox studio lighting &amp; printed on 300gsm glossy photo paper in 5 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment & Print Showcase -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 py-8 grid md:grid-cols-2 gap-6">
+    <div class="tilt-card glass rounded-3xl p-5 flex flex-col justify-between gap-4">
+      <img src="assets/images/photo-studio-setup.jpg" alt="Printing and CSC Desk" class="w-full h-56 object-cover rounded-2xl" />
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">1200 DPI Laser Print, Scan &amp; PVC Cards</h3>
+        <p class="text-sm text-slate-600 mt-1">Waterproof PVC cards for Ayushman, E-Shram, PAN &amp; Voter ID, plus spiral binding and heavy thermal lamination.</p>
+      </div>
+    </div>
+    <div class="tilt-card glass rounded-3xl p-5 flex flex-col justify-between gap-4">
+      <img src="assets/images/csc-service-desk.jpg" alt="Studio Setup" class="w-full h-56 object-cover rounded-2xl" />
+      <div>
+        <h3 class="text-xl font-extrabold text-slate-900">Studio-Grade Passport &amp; Visa Photos</h3>
+        <p class="text-sm text-slate-600 mt-1">Perfect lighting, formal attire/background retouching, and exact KB/pixel sizing for SSC, UPSC, and Passport portals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 space-y-6">
+    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 text-center" data-i18n="revTitle">Trusted by Local Students &amp; Families</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-5 space-y-2">
+        <div class="text-amber-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700">&ldquo;Mera UP Scholarship aur SSC form bina kisi error ke 10 minute me fill ho gaya. WhatsApp par PDF bhi turant mil gayi!&rdquo;</p>
+        <p class="text-xs font-bold text-indigo-700">— Rohit Verma, Student</p>
+      </div>
+      <div class="glass rounded-2xl p-5 space-y-2">
+        <div class="text-amber-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700">&ldquo;Passport photo quality bahut clean hai aur PVC Ayushman card print bilkul original jaisa bana.&rdquo;</p>
+        <p class="text-xs font-bold text-indigo-700">— Priya Sharma</p>
+      </div>
+      <div class="glass rounded-2xl p-5 space-y-2">
+        <div class="text-amber-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700">&ldquo;Aay, Jaati aur Niwas praman patra ke liye sabse reliable CSC center. Time par status update milta hai.&rdquo;</p>
+        <p class="text-xs font-bold text-indigo-700">— Amit Gupta</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Location, Google Maps & Contact Card -->
+  <section id="location" class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+    <div class="glass rounded-[2.25rem] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">Visit Our Center</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900" data-i18n="locTitle">Krishna Studio — Shop Location &amp; Timings</h2>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="locDesc">
+          Walk in for instant biometric CSC services, Aadhaar/PAN updates, exam form filling, and 5-minute studio passport photos.
+        </p>
+
+        <div class="space-y-2.5 text-sm">
+          <div class="flex items-start gap-3 bg-white/80 p-3.5 rounded-2xl border border-slate-100">
+            <span class="text-lg">📍</span>
+            <div>
+              <p class="font-bold text-slate-900">Google Maps Verified Location</p>
+              <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-semibold text-indigo-600 hover:underline break-all">
+                https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 bg-white/80 p-3.5 rounded-2xl border border-slate-100">
+            <span class="text-lg">📞</span>
+            <div>
+              <p class="font-bold text-slate-900">Call / WhatsApp / UPI Support</p>
+              <p class="text-xs text-slate-600">+91 95803 67662 • Open Daily 9:00 AM – 9:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg transition">
+            Open in Google Maps
+          </a>
+          <a href="https://wa.me/919580367662?text=Hello%20Krishna%20Studio!%20Please%20share%20your%20shop%20landmark." target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">
+            Ask Landmark on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+           class="block group relative rounded-3xl overflow-hidden border-2 border-white shadow-xl bg-slate-900">
+          <img src="assets/images/hero-cyber-cafe.jpg" alt="Krishna Studio Location Preview" class="w-full h-72 object-cover opacity-80 group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent flex flex-col justify-end p-6 text-white">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold w-fit mb-2">
+              📍 Tap to Navigate via Google Maps
+            </span>
+            <p class="text-lg font-black">Krishna Studio (Cyber Cafe + CSC)</p>
+            <p class="text-xs text-slate-300 mt-0.5">Direct GPS Route &bull; +91 95803 67662</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Document Checklist Modal -->
+  <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span id="dm-tag" class="text-[11px] font-bold uppercase text-indigo-600"></span>
+          <h3 id="dm-title" class="text-lg font-black text-slate-900"></h3>
+        </div>
+        <button type="button" id="close-doc-modal" class="w-8 h-8 rounded-full bg-slate-100 font-bold">&times;</button>
+      </div>
+      <div class="flex items-center justify-between text-xs bg-slate-50 rounded-xl p-3">
+        <span>Fee: <strong id="dm-fee" class="text-indigo-600"></strong></span>
+        <span>Time: <strong id="dm-time" class="text-emerald-600"></strong></span>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase text-slate-500">Required Documents Checklist (Tick what you have):</p>
+        <div id="dm-list" class="space-y-2"></div>
+      </div>
+      <a id="dm-wa" href="#" target="_blank" rel="noopener noreferrer"
+         class="block text-center w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">
+        Send Checklist &amp; Order (+91 95803 67662)
+      </a>
+    </div>
+  </div>
+
+  <!-- UPI QR Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-lg text-slate-900">Pay Krishna Studio (UPI)</h3>
+        <button type="button" id="close-qr" class="w-8 h-8 rounded-full bg-slate-100 font-bold">&times;</button>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center gap-3">
+        <svg width="140" height="140" viewBox="0 0 140 140" class="rounded-xl bg-white p-2 border border-slate-200">
+          <rect x="8" y="8" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="18" y="18" width="16" height="16" fill="#4f46e5"/>
+          <rect x="96" y="8" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="106" y="18" width="16" height="16" fill="#4f46e5"/>
+          <rect x="8" y="96" width="36" height="36" fill="none" stroke="#0f172a" stroke-width="6"/>
+          <rect x="18" y="106" width="16" height="16" fill="#4f46e5"/>
+          <rect x="56" y="16" width="10" height="10" fill="#0f172a"/><rect x="74" y="16" width="10" height="10" fill="#0f172a"/>
+          <rect x="56" y="34" width="12" height="12" fill="#0f172a"/><rect x="76" y="56" width="12" height="12" fill="#0f172a"/>
+          <rect x="16" y="56" width="12" height="12" fill="#0f172a"/><rect x="36" y="64" width="12" height="12" fill="#0f172a"/>
+          <rect x="58" y="60" width="24" height="24" rx="4" fill="#ec4899"/>
+          <rect x="96" y="62" width="14" height="14" fill="#0f172a"/><rect x="116" y="82" width="14" height="14" fill="#0f172a"/>
+          <rect x="60" y="96" width="14" height="14" fill="#0f172a"/><rect x="88" y="108" width="18" height="18" fill="#0f172a"/>
+        </svg>
+        <p class="text-xs font-bold text-slate-700">UPI / WhatsApp Pay: <span class="text-indigo-600">+91 95803 67662</span></p>
+      </div>
+      <p class="text-xs text-slate-500">Share payment screenshot on WhatsApp after sending.</p>
+    </div>
+  </div>
+
+  <!-- Floating Mascot WhatsApp Button -->
+  <a href="https://wa.me/919580367662?text=Hello%20Krishna%20Studio!" target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white pl-2 pr-4 py-2 rounded-full shadow-2xl border-2 border-white transition hover:scale-105">
+    <img src="assets/images/studio-mascot.png" alt="Chat with Krishna Studio" class="w-9 h-9 rounded-full bg-white p-0.5 bouncy" />
+    <span class="text-xs sm:text-sm font-extrabold">WhatsApp Us</span>
+  </a>
+
+  <footer class="bg-slate-950 text-slate-300 py-10 px-4 sm:px-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <img src="assets/images/krishna-studio-logo.png" alt="Krishna Studio" class="w-9 h-9 rounded-lg bg-white p-0.5" />
+        <div>
+          <p class="font-extrabold text-white text-sm">Krishna Studio — Cyber Cafe, CSC &amp; Photo Studio</p>
+          <p class="text-slate-400">Call / WhatsApp: +91 95803 67662 • Open 9:00 AM – 9:00 PM</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://maps.app.goo.gl/jg67hKSTzEEDT39SA?g_st=ac" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-300 font-bold transition">
+          📍 Google Maps Direction
+        </a>
+        <a href="https://wa.me/919580367662" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+          WhatsApp Chat
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
